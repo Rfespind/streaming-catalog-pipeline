@@ -8,8 +8,8 @@ st.set_page_config(page_title="Streaming Catalog Comparison", layout="wide")
 @st.cache_data
 def load_data():
     """Read the pipeline's output once; Streamlit caches it between reruns."""
-    catalog = pd.read_csv("data/catalog.csv")
-    genres = pd.read_csv("data/catalog_genres.csv")
+    catalog = pd.read_csv("cache/catalog.csv")
+    genres = pd.read_csv("cache/catalog_genres.csv")
     return catalog, genres
 
 

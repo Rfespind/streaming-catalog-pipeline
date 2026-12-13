@@ -8,8 +8,8 @@ def run_pipeline(max_pages=MAX_PAGES):
     genre_map = {**fetch_genres("movie"), **fetch_genres("tv")}
     df = clean(add_features(unify_columns(to_dataframe(rows))))
     genres = add_genres(df, genre_map)
-    df.drop(columns="genre_ids").to_csv("data/catalog.csv", index=False)
-    genres.to_csv("data/catalog_genres.csv", index=False)
+    df.drop(columns="genre_ids").to_csv("cache/catalog.csv", index=False)
+    genres.to_csv("cache/catalog_genres.csv", index=False)
     print(f"Saved {len(df)} titles and {len(genres)} genre rows")
 
 
