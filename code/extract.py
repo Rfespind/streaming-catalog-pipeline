@@ -37,7 +37,6 @@ def fetch_page(provider_id, media_type, page):
 def fetch_page_cached(provider_id, media_type, page):
     path = os.path.join(CACHE_DIR, f"{provider_id}_{media_type}_p{page}.json")
     if os.path.exists(path):
-        print("from cache")
         with open(path) as f:
             return json.load(f)
 
@@ -74,7 +73,16 @@ def extract_all(max_pages=None):
             print(f"{provider_name} {media_type}: {len(rows)} rows")
     return all_rows
 
+def fetch_genres(media_type):
+    url = f"{BASE_URL}/genre/{media_type}/list"
+    response = requests.get(url, params={"api_key": API_KEY}, timeout=20)
+    response.raise_for_status()
+    return {g["id"]: g["name"] for g in response.json()["genres"]}
+
 if __name__ == "__main__":
     rows = extract_all(max_pages=2)
-    print("Total:", len(rows))
+    print("TOTAL:", len(rows))
     print(rows[0]["provider_name"], rows[0]["media_type"])
+
+    genres = fetch_genres("movie")
+    print(len(genres), genres[28])
