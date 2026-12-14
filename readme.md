@@ -4,7 +4,7 @@ An IST356 final project. This data pipeline pulls the most popular movies and TV
 
 ## Project Description
 
-As an incoming Paramount+ programming intern, I wanted to know how Paramount+'s catalog compares to its biggest competitors.
+As an former Paramount+ intern, I wanted to know how Paramount+'s catalog compares to its biggest competitors.
 
 **Audience:** content strategy and programming teams who want a quick view of where a service's catalog is strong or thin compared to competitors.
 
